@@ -1,0 +1,20 @@
+/c프 과제1-1
+
+#include<stdio.h>
+int main()
+{
+	int n1, n2, n3, n4, n5; //정수 5개를 입력받는다
+	double avg; //소수점 2번째 자리까지 원하니 정수형이 아닌 실수형  double 사용
+
+	scanf("%d %d %d %d %d", &n1, &n2, &n3, &n4, &n5); //정수 5개를 저장
+
+	avg = (n1 + n2 + n3 + n4 + n5) / 5.0; //평균 계산 소수점을 원하니 5.0은 실수로
+
+	if (avg >= 85) printf("A\n"); //평균이 85점 이상이면 A
+	if (avg >= 70 && avg < 85) printf("B\n"); //평균이 70점 이상 85점 미만이면 B
+	if (avg < 70) printf("F\n"); //평균이 70점 미만이면 F
+
+	printf("%.2f\n",avg); //평균이 소수점 둘째자리 까지 원하는거니 %.2f를 해준다
+
+	return 0;
+}
