@@ -1,0 +1,20 @@
+#include<stdio.h>
+
+int main()
+{
+	int y1, m1, d1, y2, m2, d2, y3, m3, d3; //년,월,일 3개씩 입력받는다
+	int ry, rm, rd; //제일빠른 날짜를 ry,rm,rd라고 하자
+
+	scanf("%d/%d/%d %d/%d/%d %d/%d/%d", &y1, &m1, &d1, &y2, &m2, &d2, &y3, &m3, &d3);
+	ry = y1; rm = m1; rd = d1; //첫번째 입력한 y1 m1 d1이 제일빠른 날짜라고 치자
+
+	if (y2 < ry || (y2 == ry && m2 < rm) || (y2 == ry && m2 == rm && d2 < rd)) {
+		ry = y2; rm = m2; rd = d2; //두번째 날짜를 첫번째 날짜와 비교한 후 두번째 날짜가 더 빠른날짜면 ry rm rd에 들어간다
+	}
+	if (y3 < ry || (y3 == ry && m3 < rm) || (y3 == ry && m3 == rm && d3 < rd)) {
+		ry = y3; rm = m3; rd = d3; //세번째 날짜를 첫번째 날짜와 비교한 후 세번째 날짜가 더 빠른날짜면 ry rm rd에 들어간다
+	}
+	printf("%04d/%02d/%02d", ry, rm, rd); //년은 4자리 월은 2자리 일은 2자리
+
+	return 0;
+}
